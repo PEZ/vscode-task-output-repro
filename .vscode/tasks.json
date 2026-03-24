@@ -1,0 +1,76 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "BB nREPL",
+      "type": "shell",
+      "command": "echo 'Starting fake nREPL on port 16664...' && tail -f /dev/null",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "silent",
+        "panel": "dedicated",
+        "group": "dev"
+      }
+    },
+    {
+      "label": "Watch Unit Tests",
+      "type": "shell",
+      "command": "echo '[RUN] Running Unit tests in watch mode...' && echo '42 passed, 0 failed, 42 total' && echo '[PASS] Unit Tests' && echo 'Watching for changes...' && while true; do sleep 5; echo '[RUN] Running Unit tests...'; sleep 2; echo '42 passed, 0 failed, 42 total'; echo '[PASS] Unit Tests'; echo 'Watching for changes...'; done",
+      "args": [],
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "bb-watch-test",
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^\\[RUN\\]",
+          "endsPattern": "^Watching for changes"
+        },
+        "pattern": {
+          "regexp": "^FAIL in \\((.+)\\) \\((.+):(\\d+)\\)",
+          "message": 1,
+          "file": 2,
+          "line": 3
+        }
+      },
+      "presentation": {
+        "reveal": "silent",
+        "panel": "dedicated",
+        "group": "dev"
+      }
+    },
+    {
+      "label": "Watch E2E Tests",
+      "type": "shell",
+      "command": "echo '[RUN] Running E2E tests in watch mode...' && echo '134 passed, 0 failed, 1 skipped, 135 total' && echo '[PASS] E2E Tests' && echo 'Watching for changes...' && while true; do sleep 7; echo '[RUN] Running E2E tests...'; sleep 3; echo '134 passed, 0 failed, 1 skipped, 135 total'; echo '[PASS] E2E Tests'; echo 'Watching for changes...'; done",
+      "args": [],
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "bb-watch-e2e",
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^\\[RUN\\]",
+          "endsPattern": "^Watching for changes"
+        },
+        "pattern": {
+          "regexp": "^FAIL (.+)",
+          "message": 1
+        }
+      },
+      "presentation": {
+        "reveal": "silent",
+        "panel": "dedicated",
+        "group": "dev"
+      }
+    },
+    {
+      "label": "Dev",
+      "dependsOn": ["BB nREPL", "Watch Unit Tests", "Watch E2E Tests"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}
